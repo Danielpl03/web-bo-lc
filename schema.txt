@@ -1,0 +1,343 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.aumentos (
+  id_aumento integer NOT NULL DEFAULT nextval('aumentos_id_aumento_seq'::regclass),
+  valor real NOT NULL,
+  orden integer NOT NULL,
+  nombre character varying NOT NULL,
+  activo boolean NOT NULL,
+  CONSTRAINT aumentos_pkey PRIMARY KEY (id_aumento)
+);
+CREATE TABLE public.categorias (
+  id_categoria integer NOT NULL,
+  id_departamento integer NOT NULL,
+  nombre text NOT NULL,
+  CONSTRAINT categorias_pkey PRIMARY KEY (id_categoria),
+  CONSTRAINT id_departamento_departamento FOREIGN KEY (id_departamento) REFERENCES public.departamentos(id_departamento)
+);
+CREATE TABLE public.clientes (
+  id_cliente integer NOT NULL,
+  nombre text NOT NULL,
+  gasto_limite real,
+  gasto_actual real DEFAULT 0,
+  CONSTRAINT clientes_pkey PRIMARY KEY (id_cliente)
+);
+CREATE TABLE public.combos (
+  id_combo integer NOT NULL,
+  id_producto integer NOT NULL,
+  id_producto_linked integer NOT NULL,
+  cantidad integer NOT NULL,
+  CONSTRAINT combos_pkey PRIMARY KEY (id_combo),
+  CONSTRAINT id_producto_linked_producto FOREIGN KEY (id_producto_linked) REFERENCES public.productos(id_producto),
+  CONSTRAINT id_producto_producto FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto)
+);
+CREATE TABLE public.conversiones_um (
+  id_relacion integer NOT NULL DEFAULT nextval('conversiones_um_id_relacion_seq'::regclass),
+  factor real NOT NULL,
+  id_padre integer NOT NULL,
+  id_hijo integer NOT NULL,
+  CONSTRAINT conversiones_um_pkey PRIMARY KEY (id_relacion),
+  CONSTRAINT fk_13c9rgrxph655w64b1fne8831 FOREIGN KEY (id_padre) REFERENCES public.unidad_medida(id_unidad_medida),
+  CONSTRAINT fk_jef7am0sxkpttisnon2i8i0u1 FOREIGN KEY (id_hijo) REFERENCES public.unidad_medida(id_unidad_medida)
+);
+CREATE TABLE public.departamentos (
+  id_departamento integer NOT NULL,
+  departamento text NOT NULL,
+  CONSTRAINT departamentos_pkey PRIMARY KEY (id_departamento)
+);
+CREATE TABLE public.descuentos (
+  id_descuento integer NOT NULL,
+  valor real NOT NULL,
+  nombre text NOT NULL,
+  color integer DEFAULT 0,
+  activo boolean NOT NULL DEFAULT true,
+  forzado boolean NOT NULL DEFAULT false,
+  CONSTRAINT descuentos_pkey PRIMARY KEY (id_descuento)
+);
+CREATE TABLE public.descuentos_pagos (
+  id_relacion integer NOT NULL,
+  id_pago integer NOT NULL,
+  id_descuento integer NOT NULL,
+  CONSTRAINT descuentos_pagos_pkey PRIMARY KEY (id_relacion),
+  CONSTRAINT id_descuento_descuento FOREIGN KEY (id_descuento) REFERENCES public.descuentos(id_descuento),
+  CONSTRAINT id_pago_pago FOREIGN KEY (id_pago) REFERENCES public.pagos(id_pago)
+);
+CREATE TABLE public.descuentos_productos (
+  id_relacion integer NOT NULL,
+  id_descuento integer NOT NULL,
+  id_producto integer NOT NULL,
+  CONSTRAINT descuentos_productos_pkey PRIMARY KEY (id_relacion),
+  CONSTRAINT id_descuento_descuento FOREIGN KEY (id_descuento) REFERENCES public.descuentos(id_descuento),
+  CONSTRAINT id_producto_producto FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto)
+);
+CREATE TABLE public.documentos (
+  consec integer NOT NULL,
+  fecha timestamp without time zone NOT NULL,
+  tipo text NOT NULL,
+  razon text NOT NULL,
+  comentario text,
+  id_localidad integer,
+  importe real,
+  descuento real,
+  id_sistema integer NOT NULL,
+  id_usuario integer,
+  cambio real NOT NULL DEFAULT 0,
+  id_localidad_destino integer,
+  id_documento text NOT NULL,
+  cancelado boolean NOT NULL DEFAULT false,
+  costo real,
+  id_proveedor integer,
+  fecha_local timestamp without time zone NOT NULL DEFAULT now(),
+  id_cliente integer,
+  CONSTRAINT documentos_pkey PRIMARY KEY (id_documento),
+  CONSTRAINT documentos_id_cliente_fkey FOREIGN KEY (id_cliente) REFERENCES public.clientes(id_cliente),
+  CONSTRAINT documentos_id_localidad_destino_fkey FOREIGN KEY (id_localidad_destino) REFERENCES public.localidades(id_localidad),
+  CONSTRAINT documentos_id_proveedor_fkey FOREIGN KEY (id_proveedor) REFERENCES public.proveedores(id_proveedor),
+  CONSTRAINT documentos_id_usuario_fkey FOREIGN KEY (id_usuario) REFERENCES public.usuarios(id_usuario),
+  CONSTRAINT id_localidad_localidad FOREIGN KEY (id_localidad) REFERENCES public.localidades(id_localidad),
+  CONSTRAINT id_sistema_sistema FOREIGN KEY (id_sistema) REFERENCES public.sistemas(id_sistema)
+);
+CREATE TABLE public.documentos_pendientes (
+  consec integer NOT NULL,
+  fecha timestamp without time zone NOT NULL,
+  tipo text NOT NULL,
+  razon text NOT NULL,
+  comentario text,
+  id_localidad integer,
+  importe real,
+  descuento real,
+  id_sistema integer NOT NULL,
+  id_usuario integer,
+  cambio real NOT NULL DEFAULT 0,
+  id_localidad_destino integer,
+  id_documento text NOT NULL,
+  cancelado boolean NOT NULL DEFAULT false,
+  costo real,
+  id_proveedor integer,
+  id_cliente integer,
+  CONSTRAINT documentos_pendientes_pkey PRIMARY KEY (id_documento),
+  CONSTRAINT documentos_pendientes_id_cliente_fkey FOREIGN KEY (id_cliente) REFERENCES public.clientes(id_cliente),
+  CONSTRAINT documentos_pendientes_id_localidad_destino_fkey FOREIGN KEY (id_localidad_destino) REFERENCES public.localidades(id_localidad),
+  CONSTRAINT documentos_pendientes_id_proveedor_fkey FOREIGN KEY (id_proveedor) REFERENCES public.proveedores(id_proveedor),
+  CONSTRAINT documentos_pendientes_id_usuario_fkey FOREIGN KEY (id_usuario) REFERENCES public.usuarios(id_usuario),
+  CONSTRAINT id_localidad_localidad FOREIGN KEY (id_localidad) REFERENCES public.localidades(id_localidad),
+  CONSTRAINT id_sistema_sistema FOREIGN KEY (id_sistema) REFERENCES public.sistemas(id_sistema)
+);
+CREATE TABLE public.etiquetas (
+  id_etiqueta integer NOT NULL DEFAULT nextval('etiquetas_id_etiqueta_sec'::regclass),
+  nombre text NOT NULL,
+  color integer DEFAULT 0,
+  ficha_tecnica boolean DEFAULT false,
+  venta boolean DEFAULT false,
+  collapsed boolean DEFAULT true,
+  interna boolean NOT NULL DEFAULT false,
+  CONSTRAINT etiquetas_pkey PRIMARY KEY (id_etiqueta)
+);
+CREATE TABLE public.etiquetas_productos (
+  id_etiqueta integer NOT NULL,
+  id_producto integer NOT NULL,
+  id_relacion integer NOT NULL DEFAULT nextval('etiquetas_productos_id_relacion_seq'::regclass),
+  valor text,
+  fecha timestamp without time zone,
+  CONSTRAINT etiquetas_productos_pkey PRIMARY KEY (id_relacion),
+  CONSTRAINT id_etiqueta_etiqueta FOREIGN KEY (id_etiqueta) REFERENCES public.etiquetas(id_etiqueta),
+  CONSTRAINT id_producto_producto FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto)
+);
+CREATE TABLE public.flujos_caja (
+  id_flujo integer NOT NULL DEFAULT nextval('flujos_caja_id_flujo_seq'::regclass),
+  tipo text NOT NULL,
+  motivo text NOT NULL,
+  importe real NOT NULL,
+  fecha timestamp without time zone NOT NULL,
+  forma_pago integer NOT NULL,
+  id_documento text,
+  monto real,
+  id_localidad integer NOT NULL,
+  id_sistema integer NOT NULL,
+  id_usuario integer,
+  CONSTRAINT flujos_caja_pkey PRIMARY KEY (id_flujo),
+  CONSTRAINT fk_6xjbcu2oosr646rym9w8rkl22 FOREIGN KEY (id_usuario) REFERENCES public.usuarios(id_usuario),
+  CONSTRAINT fk_k6rf1tfbm4s58kuta4v7lgle FOREIGN KEY (id_sistema) REFERENCES public.sistemas(id_sistema),
+  CONSTRAINT fk_kwd43vgb0r8bijk2go8v6x1dx FOREIGN KEY (id_localidad) REFERENCES public.localidades(id_localidad),
+  CONSTRAINT flujos_caja_forma_pago_fkey FOREIGN KEY (forma_pago) REFERENCES public.pagos(id_pago),
+  CONSTRAINT flujos_caja_id_documento_fkey FOREIGN KEY (id_documento) REFERENCES public.documentos(id_documento)
+);
+CREATE TABLE public.localidades (
+  id_localidad integer NOT NULL,
+  localidad text NOT NULL,
+  id_tienda integer NOT NULL DEFAULT 1001,
+  tipo text NOT NULL,
+  ipv boolean NOT NULL DEFAULT false,
+  CONSTRAINT localidades_pkey PRIMARY KEY (id_localidad),
+  CONSTRAINT id_tienda_tienda FOREIGN KEY (id_tienda) REFERENCES public.tiendas(id_tienda)
+);
+CREATE TABLE public.monedas (
+  id_moneda integer NOT NULL,
+  nombre text NOT NULL,
+  siglas text NOT NULL,
+  por_defecto boolean NOT NULL,
+  taza_cambio real NOT NULL,
+  CONSTRAINT monedas_pkey PRIMARY KEY (id_moneda)
+);
+CREATE TABLE public.movimientos (
+  id_movimiento integer NOT NULL DEFAULT nextval('movimientos_id_movimiento_seq'::regclass),
+  id_producto integer,
+  cantidad real NOT NULL,
+  precio_producto real,
+  id_descuento integer,
+  id_pago integer,
+  importe real,
+  saldo_producto real,
+  espejo boolean NOT NULL DEFAULT false,
+  id_documento text NOT NULL,
+  descuento real,
+  id_padre integer,
+  costo_producto real,
+  CONSTRAINT movimientos_pkey PRIMARY KEY (id_movimiento),
+  CONSTRAINT fk_se09qk29y2ocidwes3pw837xs FOREIGN KEY (id_padre) REFERENCES public.sistemas(id_sistema),
+  CONSTRAINT id_descuento_descuento FOREIGN KEY (id_descuento) REFERENCES public.descuentos(id_descuento),
+  CONSTRAINT id_pago_pago FOREIGN KEY (id_pago) REFERENCES public.pagos(id_pago),
+  CONSTRAINT movimientos_id_documento_fkey FOREIGN KEY (id_documento) REFERENCES public.documentos(id_documento),
+  CONSTRAINT movimientos_id_producto_fkey FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto)
+);
+CREATE TABLE public.movimientos_pendientes (
+  id_movimiento integer NOT NULL DEFAULT nextval('movimientos_pendientes_id_movimiento_seq'::regclass),
+  id_producto integer,
+  cantidad real NOT NULL,
+  precio_producto real,
+  id_descuento integer,
+  id_pago integer,
+  importe real,
+  saldo_producto real,
+  espejo boolean NOT NULL DEFAULT false,
+  id_documento text NOT NULL,
+  descuento real,
+  costo_producto real,
+  CONSTRAINT movimientos_pendientes_pkey PRIMARY KEY (id_movimiento),
+  CONSTRAINT id_descuento_descuento FOREIGN KEY (id_descuento) REFERENCES public.descuentos(id_descuento),
+  CONSTRAINT id_pago_pago FOREIGN KEY (id_pago) REFERENCES public.pagos(id_pago),
+  CONSTRAINT id_producto_producto FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto),
+  CONSTRAINT movimientos_pendientes_id_documento_fkey FOREIGN KEY (id_documento) REFERENCES public.documentos_pendientes(id_documento)
+);
+CREATE TABLE public.pagos (
+  id_pago integer NOT NULL,
+  tipo_pago text NOT NULL,
+  id_moneda integer NOT NULL DEFAULT 101,
+  efectivo boolean NOT NULL DEFAULT true,
+  CONSTRAINT pagos_pkey PRIMARY KEY (id_pago),
+  CONSTRAINT pagos_id_moneda_fkey FOREIGN KEY (id_moneda) REFERENCES public.monedas(id_moneda)
+);
+CREATE TABLE public.precios (
+  id_precio integer NOT NULL DEFAULT nextval('precios_id_precio_seq'::regclass),
+  id_producto integer NOT NULL,
+  id_moneda integer NOT NULL,
+  precio real NOT NULL,
+  CONSTRAINT precios_pkey PRIMARY KEY (id_precio),
+  CONSTRAINT precios_id_moneda_fkey FOREIGN KEY (id_moneda) REFERENCES public.monedas(id_moneda),
+  CONSTRAINT precios_id_producto_fkey FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto)
+);
+CREATE TABLE public.productos (
+  id_producto integer NOT NULL,
+  descripcion text NOT NULL,
+  codigo text UNIQUE,
+  precio real,
+  id_departamento integer NOT NULL DEFAULT 1,
+  ipv boolean NOT NULL DEFAULT true,
+  id_categoria integer,
+  activo boolean NOT NULL DEFAULT true,
+  barcode text UNIQUE,
+  costo real,
+  combo boolean NOT NULL DEFAULT false,
+  web boolean,
+  id_um integer NOT NULL DEFAULT 1,
+  id_moneda_costo integer,
+  CONSTRAINT productos_pkey PRIMARY KEY (id_producto),
+  CONSTRAINT fk_fcq23p1q5fboojetq7jvf74rk FOREIGN KEY (id_moneda_costo) REFERENCES public.monedas(id_moneda),
+  CONSTRAINT id_categoria_categoria FOREIGN KEY (id_categoria) REFERENCES public.categorias(id_categoria),
+  CONSTRAINT id_departamento_depatamento FOREIGN KEY (id_departamento) REFERENCES public.departamentos(id_departamento),
+  CONSTRAINT productos_id_um_fkey FOREIGN KEY (id_um) REFERENCES public.unidad_medida(id_unidad_medida)
+);
+CREATE TABLE public.productos_proveedores (
+  id_relacion integer NOT NULL DEFAULT nextval('productos_proveedores_id_relacion_seq'::regclass),
+  costo real NOT NULL,
+  id_producto integer NOT NULL,
+  id_proveedor integer NOT NULL,
+  CONSTRAINT productos_proveedores_pkey PRIMARY KEY (id_relacion),
+  CONSTRAINT productos_proveedores_id_producto_fkey FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto),
+  CONSTRAINT productos_proveedores_id_proveedor_fkey FOREIGN KEY (id_proveedor) REFERENCES public.proveedores(id_proveedor)
+);
+CREATE TABLE public.proveedores (
+  id_proveedor integer NOT NULL,
+  nombre character varying NOT NULL,
+  CONSTRAINT proveedores_pkey PRIMARY KEY (id_proveedor)
+);
+CREATE TABLE public.sistemas (
+  id_sistema integer NOT NULL,
+  nombre text NOT NULL,
+  tipo text NOT NULL,
+  id_localidad integer,
+  codigo text NOT NULL,
+  id_padre integer,
+  ip character varying,
+  path character varying,
+  CONSTRAINT sistemas_pkey PRIMARY KEY (id_sistema),
+  CONSTRAINT fk_hfva4e73ha7r6djgn91g4v818 FOREIGN KEY (id_padre) REFERENCES public.sistemas(id_sistema),
+  CONSTRAINT id_localidad_localidad FOREIGN KEY (id_localidad) REFERENCES public.localidades(id_localidad)
+);
+CREATE TABLE public.stocks (
+  id_localidad integer NOT NULL,
+  id_producto integer NOT NULL,
+  stock real NOT NULL,
+  id_stock integer NOT NULL DEFAULT nextval('stocks_id_stock_seq'::regclass),
+  CONSTRAINT stocks_pkey PRIMARY KEY (id_localidad, id_producto),
+  CONSTRAINT id_localidad_localidad FOREIGN KEY (id_localidad) REFERENCES public.localidades(id_localidad),
+  CONSTRAINT id_producto_producto FOREIGN KEY (id_producto) REFERENCES public.productos(id_producto)
+);
+CREATE TABLE public.sync_systems (
+  id_sync_system bigint NOT NULL DEFAULT nextval('sync_systems_id_sync_system_seq'::regclass),
+  sinchronized boolean NOT NULL,
+  fecha timestamp without time zone,
+  id_sync bigint NOT NULL,
+  id_sistema integer NOT NULL,
+  CONSTRAINT sync_systems_pkey PRIMARY KEY (id_sync_system),
+  CONSTRAINT fk_doy2qshx47y6r2u6eyik0ogjo FOREIGN KEY (id_sync) REFERENCES public.syncs(id_sync),
+  CONSTRAINT fk_m24r3pssegsrlo99umoe8picx FOREIGN KEY (id_sistema) REFERENCES public.sistemas(id_sistema)
+);
+CREATE TABLE public.syncs (
+  id_sync bigint NOT NULL DEFAULT nextval('syncs_id_sync_seq'::regclass),
+  id_table integer,
+  id_table_string character varying,
+  entidad character varying,
+  fecha timestamp without time zone,
+  id_sistema integer NOT NULL,
+  action character varying,
+  CONSTRAINT syncs_pkey PRIMARY KEY (id_sync),
+  CONSTRAINT fk_dp6272v3djokl3snsoqrjpbp8 FOREIGN KEY (id_sistema) REFERENCES public.sistemas(id_sistema)
+);
+CREATE TABLE public.tiendas (
+  id_tienda integer NOT NULL,
+  nombre text NOT NULL UNIQUE,
+  direccion text,
+  coordenadas text,
+  telefono text,
+  CONSTRAINT tiendas_pkey PRIMARY KEY (id_tienda)
+);
+CREATE TABLE public.unidad_medida (
+  id_unidad_medida integer NOT NULL DEFAULT nextval('unidad_medida_id_unidad_medida_seq'::regclass),
+  nombre character varying NOT NULL,
+  siglas character varying,
+  default_um boolean NOT NULL DEFAULT false,
+  show_tiquet boolean NOT NULL DEFAULT false,
+  CONSTRAINT unidad_medida_pkey PRIMARY KEY (id_unidad_medida)
+);
+CREATE TABLE public.usuarios (
+  id_usuario integer NOT NULL,
+  nombre text NOT NULL,
+  password text NOT NULL,
+  rol text NOT NULL,
+  activo boolean NOT NULL DEFAULT true,
+  ultimo_acceso timestamp with time zone,
+  email text,
+  CONSTRAINT usuarios_pkey PRIMARY KEY (id_usuario)
+);

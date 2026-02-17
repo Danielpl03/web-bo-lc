@@ -1,0 +1,12 @@
+export const IMAGES_SUPABASE = 'https://gejbubmwtsguzngmetgm.supabase.co/storage/v1/object/la_calzada/';
+// export const IMAGES_DEPARTAMENTOS = 'https://ik.imagekit.io/MLSOLUCIONES/';
+export const IMAGES_CATEGORIAS = '';
+export const WSP_LINK = 'https://wa.me/+5352741649';
+export const WSP_VENTAS_LINK = 'https://chat.whatsapp.com/DmNSHrnqPWtAWG9rDWEooP?mode=gi_t';
+export const FACEBOOK_GROUP_LINK = 'https://www.facebook.com/share/184G5gLTwS/';
+export const SEO_TITLE = 'SUPER LA CALZADA';
+export const SEO_DESCRIPTION = 'SUPERMERCADO LA CALZADA';
+export const SEO_KEYWORDS = 'SUPER LA CALZADA';
+export const SEO_AUTHOR = 'SUPER LA CALZADA';
+export const SEO_COPYRIGHT = 'SUPER LA CALZADA';
+export const SEO_LANGUAGE = 'es';

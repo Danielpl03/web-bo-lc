@@ -1,0 +1,37 @@
+import { Component, Input, type OnInit } from "@angular/core"
+import type { Departamento } from "../../interfaces/departamento"
+import { CommonModule } from "@angular/common"
+import { IMAGES_SUPABASE } from "../../constants"
+
+@Component({
+  selector: "app-tarjeta-departamento",
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: "./tarjeta-departamento.component.html",
+  styleUrl: "./tarjeta-departamento.component.css",
+})
+export class TarjetaDepartamentoComponent implements OnInit {
+  @Input({ required: true }) departamento!: Departamento
+  url: string = IMAGES_SUPABASE
+  backgroundImage = ""
+
+  ngOnInit() {
+    this.loadBackgroundImage()
+  }
+
+  loadBackgroundImage() {
+    const img = new Image()
+    img.onload = () => {
+      this.backgroundImage = this.getImage()
+    }
+    img.onerror = () => {
+      this.backgroundImage = "/descargar.jpg" // Imagen por defecto
+    }
+    img.src = this.getImage()
+  }
+
+  getImage() {
+      const image = this.departamento.image_name!
+      return this.url + image
+  }
+}
