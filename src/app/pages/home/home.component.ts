@@ -111,7 +111,6 @@ export class HomeComponent implements OnInit {
       console.error("Error loading departamentos:", error)
       this.hasError.set(true)
       this.errorMessage.set("No se pudieron cargar los departamentos. Por favor, intente de nuevo más tarde.")
-      // Set empty array to prevent rendering failures
       this.departamentos.set([])
     } finally {
       this.isLoading.set(false)
