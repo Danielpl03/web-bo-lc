@@ -4,6 +4,7 @@ export const IMAGES_CATEGORIAS = '';
 export const WSP_LINK = 'https://wa.me/+5352741649';
 export const WSP_VENTAS_LINK = 'https://chat.whatsapp.com/DmNSHrnqPWtAWG9rDWEooP?mode=gi_t';
 export const FACEBOOK_GROUP_LINK = 'https://www.facebook.com/share/184G5gLTwS/';
+export const INSTAGRAM_PROFILE = 'https://www.instagram.com/lacalzadasupermarket/?utm_source=qr&r=nametag';
 export const SEO_TITLE = 'SUPER LA CALZADA';
 export const SEO_DESCRIPTION = 'SUPERMERCADO LA CALZADA';
 export const SEO_KEYWORDS = 'SUPER LA CALZADA';

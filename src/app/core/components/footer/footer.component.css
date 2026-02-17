@@ -163,6 +163,15 @@ img{
   .facebook:hover {
     background-color: #0E5A9E;
   }
+
+  .instagram {
+    background-color: #E4405F;
+    color: white;
+  }
+  
+  .instagram:hover {
+    background-color: #a12a40;
+  }
   
   .copyright {
     margin-top: 1rem;

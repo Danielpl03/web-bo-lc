@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FACEBOOK_GROUP_LINK, SEO_TITLE, WSP_LINK } from '../../constants';
+import { FACEBOOK_GROUP_LINK, INSTAGRAM_PROFILE, SEO_TITLE, WSP_LINK, WSP_VENTAS_LINK } from '../../constants';
 
 @Component({
   selector: 'app-footer',
@@ -11,8 +11,9 @@ import { FACEBOOK_GROUP_LINK, SEO_TITLE, WSP_LINK } from '../../constants';
 })
 export class FooterComponent {
 
-  wspLink = WSP_LINK;
+  wspLink = WSP_VENTAS_LINK;
   faceGroupLink = FACEBOOK_GROUP_LINK;
+  
 
   alt: string = `Logo de ${SEO_TITLE}`
 
@@ -31,6 +32,10 @@ export class FooterComponent {
 
   openFacebook(): void {
     window.open(this.faceGroupLink, '_blank');
+  }
+
+  openInstagram() {
+    window.open(INSTAGRAM_PROFILE, '_blank');
   }
 
 }

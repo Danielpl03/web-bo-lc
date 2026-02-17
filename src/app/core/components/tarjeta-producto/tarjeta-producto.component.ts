@@ -5,6 +5,7 @@ import { IMAGES_SUPABASE, WSP_LINK } from "../../constants"
 import { CarritoService } from "../../services/carrito.service"
 import Swal from "sweetalert2"
 import { ProductosService } from "../../services/productos.service"
+import { TiendasService } from "../../services/tiendas.service"
 
 
 @Component({
@@ -29,22 +30,22 @@ export class TarjetaProductoComponent {
   tieneDescuentoActivo = computed(() => {
     const monedaId = this.carritoService.moneda()?.idMoneda || 1
     const tieneDescuento = this.productsService.productoTieneDescuento(this.producto, monedaId)
-    console.log(`Producto ${this.producto.idProducto} tiene descuento activo: ${tieneDescuento}`)
+    // console.log(`Producto ${this.producto.idProducto} tiene descuento activo: ${tieneDescuento}`)
     return tieneDescuento
   })
 
   porcentajeDescuento = computed(() => {
     const valorDescuento = this.productsService.getValorDescuento(this.producto)
     const porcentaje = valorDescuento ? Math.round(valorDescuento * 100) : 0
-    console.log(`Porcentaje de descuento para producto ${this.producto.idProducto}: ${porcentaje}%`)
+    // console.log(`Porcentaje de descuento para producto ${this.producto.idProducto}: ${porcentaje}%`)
     return porcentaje
   })
 
   @Input({ required: true }) producto!: Producto
-  localidades: number[] = [102, 103, 105]
   url: string = IMAGES_SUPABASE
   carritoService = inject(CarritoService)
   productsService = inject(ProductosService)
+  tiendasService = inject(TiendasService)
 
   getImage() {
       const image = this.producto.image_name!
@@ -58,20 +59,20 @@ export class TarjetaProductoComponent {
     return this.producto.descripcion
   }
 
-  tieneStock(): boolean {
+  tieneStock = computed( async () => {
+    const data = await this.tiendasService.getLocalidades()
+    const localidades = data.map(l => l.idLocalidad)
     if (this.producto.stocks) {
-      for (let index = 0; index < this.localidades.length; index++) {
-        const element = this.producto.stocks[this.localidades[index]]
-        if (
-          element > 0 ||
+      for (let index = 0; index < localidades.length; index++) {
+        const element = this.producto.stocks[localidades[index]]
+        if (element > 0 ||
           (this.producto.etiquetasProductos != null &&
-            this.producto.etiquetasProductos.filter((ep) => ep.idEtiqueta == 7))
-        )
+            this.producto.etiquetasProductos.filter((ep) => ep.idEtiqueta == 7)))
           return true
       }
     }
     return false
-  }
+  }) 
 
   informacion() {
     const mensaje = `

@@ -207,6 +207,21 @@ span {
   font-size: 0.875rem;
 }
 
+.btn-agregar-carrito-disabled {
+  background-color: #ff0000;
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  /* cursor: pointer; */
+  transition: background-color 0.3s;
+  margin-top: 0.5rem;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+
+
 .btn-agregar-carrito:hover {
   background-color: #0056b3;
 }

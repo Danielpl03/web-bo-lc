@@ -48,10 +48,10 @@ export class MonedaService {
       this.metodosPago = metodosPago
       this.descuentosPagos = descuentosPagos
 
-      console.log("Monedas cargadas:", this.monedas)
-      console.log("Métodos de pago cargados:", this.metodosPago)
-      console.log("Descuentos cargados:", this.descuentos)
-      console.log("Relaciones descuentos-pagos cargadas:", this.descuentosPagos)
+      // console.log("Monedas cargadas:", this.monedas)
+      // console.log("Métodos de pago cargados:", this.metodosPago)
+      // console.log("Descuentos cargados:", this.descuentos)
+      // console.log("Relaciones descuentos-pagos cargadas:", this.descuentosPagos)
 
       // Asignar descuentos a cada moneda basado en sus métodos de pago
       this.asignarDescuentosAMonedas()
@@ -67,7 +67,7 @@ export class MonedaService {
         }
       }
 
-      console.log("Moneda actual con descuentos:", this.moneda())
+      // console.log("Moneda actual con descuentos:", this.moneda())
     } catch (error) {
       console.error("Error al inicializar datos de monedas y descuentos:", error)
     }
@@ -81,7 +81,7 @@ export class MonedaService {
       // Encontrar todos los métodos de pago para esta moneda
       const metodosPagoMoneda = this.metodosPago.filter((mp) => mp.idMoneda === moneda.idMoneda)
 
-      console.log(`Métodos de pago para moneda ${moneda.nombre}:`, metodosPagoMoneda)
+      // console.log(`Métodos de pago para moneda ${moneda.nombre}:`, metodosPagoMoneda)
 
       // Obtener IDs de los métodos de pago
       const idsPagoMoneda = metodosPagoMoneda.map((mp) => mp.idPago)
@@ -91,7 +91,7 @@ export class MonedaService {
         .filter((dp) => idsPagoMoneda.includes(dp.idPago) && this.descuentos.map(d => d.idDescuento).includes(dp.idDescuento))
         .map((dp) => dp.idDescuento)
 
-      console.log(`IDs de descuentos para moneda ${moneda.nombre}:`, descuentosIds)
+      // console.log(`IDs de descuentos para moneda ${moneda.nombre}:`, descuentosIds)
 
       // Eliminar duplicados
       const descuentosUnicos = [...new Set(descuentosIds)]
@@ -102,7 +102,7 @@ export class MonedaService {
       // Asignar a la moneda
       moneda.descuentos = descuentosUnicos
 
-      console.log(`Descuentos asignados a moneda ${moneda.nombre}:`, moneda.descuentos)
+      // console.log(`Descuentos asignados a moneda ${moneda.nombre}:`, moneda.descuentos)
     }
   }
 
@@ -111,8 +111,8 @@ export class MonedaService {
     const descuentosMoneda = this.descuentosPorMoneda.get(idMoneda) || []
     const tieneDescuento = descuentosMoneda.includes(idDescuento)
 
-    console.log(`Verificando si moneda ${idMoneda} tiene descuento ${idDescuento}:`, tieneDescuento)
-    console.log(`Descuentos disponibles para moneda ${idMoneda}:`, descuentosMoneda)
+    // console.log(`Verificando si moneda ${idMoneda} tiene descuento ${idDescuento}:`, tieneDescuento)
+    // console.log(`Descuentos disponibles para moneda ${idMoneda}:`, descuentosMoneda)
 
     return tieneDescuento
   }
@@ -120,7 +120,7 @@ export class MonedaService {
   getDescuentosDisponibles(idMoneda: number): number[] {
     // Usar el mapa para acceso persistente
     const descuentosMoneda = this.descuentosPorMoneda.get(idMoneda) || []
-    console.log(`Obteniendo descuentos disponibles para moneda ${idMoneda}:`, descuentosMoneda)
+    // console.log(`Obteniendo descuentos disponibles para moneda ${idMoneda}:`, descuentosMoneda)
     return descuentosMoneda
   }
 
@@ -208,7 +208,7 @@ export class MonedaService {
           nombre: d.nombre,
           activo: d.activo,
         }))
-        console.log("Descuentos:", this.descuentos)
+        // console.log("Descuentos:", this.descuentos)
       } catch (error) {
         console.error("Error al obtener descuentos:", error)
         return []
@@ -224,7 +224,7 @@ export class MonedaService {
         // Eliminar el filtro de activo ya que no existe esa columna
         const metodosPagoData = await this.supabaseService.fetch("pagos")
 
-        console.log("Datos originales de métodos de pago:", metodosPagoData)
+        // console.log("Datos originales de métodos de pago:", metodosPagoData)
 
         // Transformar los datos según la estructura real de la tabla pagos
         this.metodosPago = metodosPagoData.map((mp: any) => ({
@@ -248,7 +248,7 @@ export class MonedaService {
         // Obtener relaciones de descuentos con métodos de pago
         const descuentosPagosData = await this.supabaseService.fetch("descuentos_pagos")
 
-        console.log("Datos originales de descuentos_pagos:", descuentosPagosData)
+        // console.log("Datos originales de descuentos_pagos:", descuentosPagosData)
 
         // Transformar los datos
         this.descuentosPagos = descuentosPagosData.map((dp: any) => ({
