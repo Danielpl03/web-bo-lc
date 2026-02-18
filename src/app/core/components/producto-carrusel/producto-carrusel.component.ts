@@ -51,13 +51,13 @@ export class ProductoCarruselComponent implements OnInit, OnDestroy {
     }
 
     // Imprimir información de depuración
-    console.log("Productos destacados:", this.productosDestacados.length)
-    console.log("Productos rebajados:", this.productosRebajados.length)
-    console.log("Productos combinados:", this.productosCombinadosConTipo.length)
-    console.log(
-      "Tipos de productos:",
-      this.productosCombinadosConTipo.map((p) => p.tipo),
-    )
+  //   console.log("Productos destacados:", this.productosDestacados.length)
+  //   console.log("Productos rebajados:", this.productosRebajados.length)
+  //   console.log("Productos combinados:", this.productosCombinadosConTipo.length)
+  //   console.log(
+  //     "Tipos de productos:",
+  //     this.productosCombinadosConTipo.map((p) => p.tipo),
+  //   )
   }
 
   ngOnDestroy() {

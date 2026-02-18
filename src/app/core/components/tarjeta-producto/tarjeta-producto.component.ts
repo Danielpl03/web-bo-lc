@@ -65,9 +65,7 @@ export class TarjetaProductoComponent {
     if (this.producto.stocks) {
       for (let index = 0; index < localidades.length; index++) {
         const element = this.producto.stocks[localidades[index]]
-        if (element > 0 ||
-          (this.producto.etiquetasProductos != null &&
-            this.producto.etiquetasProductos.filter((ep) => ep.idEtiqueta == 7)))
+        if (element > 0 )
           return true
       }
     }

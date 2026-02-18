@@ -24,7 +24,7 @@ import { TiendasService } from "../../core/services/tiendas.service"
     TarjetaDepartamentoComponent,
     CommonModule,
     ProductoCarruselComponent
-],
+  ],
 })
 export class HomeComponent implements OnInit {
   departamentosService = inject(DepartamentosService)
@@ -57,21 +57,34 @@ export class HomeComponent implements OnInit {
     this.loadProductosDestacados()
     this.loadProductosRebajados()
   }
-  
+
   loadTiendas() {
     this.tiendasService.getAll().then((tiendas) => {
       this.tiendas.set(tiendas)
       this.tiendasLoading.set(false)
     })
-    .catch((error) => {
-      console.error("Error al cargar tiendas:", error)
-      this.tiendasLoading.set(false)
-    })
+      .catch((error) => {
+        console.error("Error al cargar tiendas:", error)
+        this.tiendasLoading.set(false)
+      })
   }
 
   async loadProductosDestacados() {
     try {
-      const productos = await this.productosService.getProductosDestacados()
+      // const data = await this.tiendasService.getLocalidades()
+      // const localidades = data.map(l => l.idLocalidad)
+
+      const productos = (await this.productosService.getProductosDestacados())
+      // .filter(p => {
+      //   if (p.stocks) {
+      //     for (let index = 0; index < localidades.length; index++) {
+      //       const element = p.stocks[localidades[index]]
+      //       if (element > 0)
+      //         return true
+      //     }
+      //   }
+      //   return false
+      // })
       this.productosDestacados.set(productos)
       console.log("Productos destacados cargados:", productos)
     } catch (error) {
@@ -83,7 +96,18 @@ export class HomeComponent implements OnInit {
 
   async loadProductosRebajados() {
     try {
-      const productos = await this.productosService.getProductosRebajados()
+      const data = await this.tiendasService.getLocalidades()
+      const localidades = data.map(l => l.idLocalidad)
+      const productos = (await this.productosService.getProductosRebajados()).filter(p => {
+        if (p.stocks) {
+          for (let index = 0; index < localidades.length; index++) {
+            const element = p.stocks[localidades[index]]
+            if (element > 0)
+              return true
+          }
+        }
+        return false
+      })
       this.productosRebajados.set(productos)
       console.log("Productos rebajados cargados:", productos)
     } catch (error) {
