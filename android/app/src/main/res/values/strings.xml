@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Super La Calzada</string>
+    <string name="title_activity_main">Super La Calzada</string>
+    <string name="package_name">com.dpl.slc</string>
+    <string name="custom_url_scheme">com.dpl.slc</string>
+</resources>
